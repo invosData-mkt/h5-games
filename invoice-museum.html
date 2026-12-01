@@ -346,7 +346,7 @@ wallSeg(-W/2,W/2,-D/2-ROOM5,true);wallSeg(-W/2,W/2,D/2,true,true);wallSeg(-D/2-R
 function crossWall(z,DOOR){wallSeg(-W/2,DOOR[0][0],z,true,true);wallSeg(DOOR[0][1],DOOR[1][0],z,true,true);wallSeg(DOOR[1][1],W/2,z,true,true)}
 crossWall(12,[[-8,-4],[4,8]]);crossWall(-4,[[-8,-4],[4,8]]);
 // 中間牆：Ⅰ↔Ⅱ、Ⅲ↔Ⅳ 各開一道門
-wallSeg(-D/2,-13,0,false);wallSeg(-10,-4,0,false);wallSeg(-4,3,0,false);wallSeg(6,12,0,false);
+wallSeg(-D/2,-4,0,false);wallSeg(-4,12,0,false);   // 2026-12-01 Sam：參觀走一圈（Ⅰ→Ⅲ→Ⅴ→Ⅳ→Ⅱ），中間牆不開門
 
 // ---------- 文字貼牆／地上 ----------
 function label(s,sub,{w=4,bg=null,fg='#1F2A30',size=88}={}){const t=tex((x,cw,ch)=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,cw,ch)}x.fillStyle=fg;x.textAlign='center';x.font=`900 ${size}px "PingFang TC","Noto Sans TC",sans-serif`;x.fillText(s,cw/2,sub?110:130);if(sub){x.font='600 40px "PingFang TC",sans-serif';x.fillStyle=bg?fg:'#00B386';x.fillText(sub,cw/2,175)}},768,200);
@@ -354,13 +354,13 @@ function label(s,sub,{w=4,bg=null,fg='#1F2A30',size=88}={}){const t=tex((x,cw,ch
 function wallLabel(s,sub,x,z,w){const m=label(s,sub,{w});m.position.set(x,WH*0.62,z+0.14);scene.add(m)}
 wallLabel('發票博物館','INVOICE MUSEUM',0,12,5);
 wallLabel('Ⅰ 發票的歷史','1951 → 今天',-2.1,-4,3.6);
-wallLabel('Ⅱ 千萬特別獎','2011 起每期 1 組',2.1,-4,3.6);
-wallLabel('Ⅲ 載具時代','發票不再是紙',-6.2,-D/2,4.4);
+wallLabel('Ⅱ 2025 活動回顧','地圖挑戰賽・年度回顧',2.1,-4,3.6);
+wallLabel('Ⅲ 對獎與載具','千萬特別獎・手機條碼',-6.2,-D/2,4.4);
 wallLabel('Ⅳ 把發票帶回家','App 對獎、領獎',6.2,-D/2,4.4);
 wallLabel('Ⅴ 發票存摺體驗館','你的發票，幫你做更多事',0,-D/2-ROOM5,6);
 // 地上的指引
 function floorText(s,x,z,w=2.6,rot=0){const m=label(s,null,{w,fg:'#00B386',size:72});m.rotation.x=-Math.PI/2;m.rotation.z=rot;m.position.set(x,0.01,z);scene.add(m)}
-floorText('↑ Ⅰ 歷史',-6,13.2,2.4);floorText('↑ Ⅱ 千萬',6,13.2,2.4);floorText('↑ Ⅲ 載具',-6,-2.9,2.4);floorText('↑ Ⅳ 帶回家',6,-2.9,2.6);floorText('↑ Ⅴ 發票存摺',-2.3,-18.4,2.6);floorText('↑ Ⅴ 發票存摺',2.3,-18.4,2.6);floorText('2025 活動回顧',-8.4,-21.2,2.8);floorText('2025 活動回顧',8.4,-21.2,2.8);
+floorText('↑ 入口',-6,13.2,2.4);floorText('出口 ↓',6,13.2,2.4);floorText('↑ Ⅲ 對獎與載具',-6,-2.9,3.0);floorText('↓ Ⅱ 活動回顧',6,-5.3,3.0);floorText('↓ 往出口',6,-2.9,2.4);floorText('↑ Ⅴ 發票存摺',-2.3,-18.4,2.6);floorText('↓ Ⅳ 帶回家',2.3,-21.4,2.6);
 floorText('售票閘門',0,15.4,2);floorText('開放 09:00–18:00',0,16.7,3.2);
 
 // ---------- 展品：展台＋立牌（面向鏡頭） ----------
@@ -380,7 +380,7 @@ function artTex(e){return tex((x)=>{
   if(e.art==='app'){x.fillStyle=wh;rr(x,-130,-220,260,440,36);x.fill();x.fillStyle=e.color;rr(x,-95,-170,190,120,18);x.fill();x.fillStyle=wh;x.font='bold 34px sans-serif';x.textAlign='center';x.fillText('中獎了！',0,-100);x.fillStyle='#C8CCD0';for(let r=0;r<4;r++){rr(x,-95,-20+r*55,190,38,10);x.fill()}}
   x.restore()},640,800)}
 // 位置：左廳 01–03、右廳 04–05、後廳 06（都面向 +z，也就是鏡頭）
-const SPOTS=[[-10.3,8.2],[-10.3,1.4],[-2.2,-2.2],[10.3,-1.8],[-9.4,-15.6],[6.4,-15.4],[0,-27.4],[-9.6,-32.0],[-4.8,-32.0],[4.8,-32.0],[9.6,-32.0],[-8.4,-24.8],[8.4,-24.8]];
+const SPOTS=[[-10.3,8.2],[-10.3,1.4],[-2.2,-2.2],[-9.6,-8.0],[-9.4,-15.6],[6.4,-15.4],[0,-27.4],[-9.6,-32.0],[-4.8,-32.0],[4.8,-32.0],[9.6,-32.0],[10.0,-1.6],[2.2,7.5]];   // Ⅰ 01–03、Ⅲ 04–05、Ⅴ 功能站、Ⅳ 06、Ⅱ 2025 活動
 const exhibits=[],pickables=[];
 // 每件展品是不同的 3D 物件（書桌、開獎搖籃、收銀機、開獎看板、超商結帳台、大手機），前面一塊小說明牌
 function addM(g,geo,m,x,y,z,rx=0,ry=0,rz=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o}
@@ -498,7 +498,7 @@ const BUILD=[
 ];
 const spinners=[];
 const priceTag=['$45','$89','$129'].map(p=>tex((x,w,h)=>{x.fillStyle='#FFDD5E';x.fillRect(0,0,w,h);x.fillStyle='#C0262D';x.font='900 46px ui-monospace,Menlo,monospace';x.textAlign='center';x.fillText(p,w/2,52)},160,64));
-const TOUR_ORDER=[0,1,2,3,4,5,11,7,8,6,9,10,12];   // 導覽順序＝地上圈圈的編號
+const TOUR_ORDER=[0,1,2,3,4,7,8,6,9,10,5,11,12];   // 導覽順序＝地上圈圈的編號
 const numTex=n=>tex((x,w,h)=>{x.fillStyle='#00B386';x.beginPath();x.arc(w/2,h/2,w/2-4,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=10;x.stroke();x.fillStyle='#fff';x.font='900 '+(n>9?96:118)+'px ui-monospace,Menlo,monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),w/2,h/2+6)},256,256);
 function plaqueTex(e){return tex((x,w,h)=>{x.fillStyle='#FFFDF7';x.fillRect(0,0,w,h);x.fillStyle=e.color;x.fillRect(0,0,16,h);x.fillStyle='#008F6B';x.font='bold 30px sans-serif';x.fillText(e.no,36,52);x.fillStyle='#1F2A30';x.font='900 40px "PingFang TC",sans-serif';wrap(x,e.t,36,104,w-60,46)},512,200)}
 EXHIBITS.forEach((e,i)=>{
@@ -613,7 +613,7 @@ function stand(x,z,face){const p=person(nid++);p.g.position.set(x,0,z);p.g.rotat
 function walker(path,speed=1.1){const p=person(nid++);const [x,z]=path[0];p.g.position.set(x,0,z);npcs.push(Object.assign(p,{x,z,path,k:1,speed,kind:'walk',wait:0,ph:Math.random()*6}))}
 const FACE_N=Math.PI;  // 面向展廳深處（-z）
 // 大廳：閘門前排隊（左、右兩道）、詢問台服務員
-[[ -2.4,15.4],[-2.4,16.3],[-2.4,17.2],[-2.4,18.1],[2.4,15.5],[2.4,16.5]].forEach(([x,z])=>stand(x,z,FACE_N));
+[[ -2.4,15.4],[-2.4,16.3],[-2.4,17.2],[-2.4,18.1]].forEach(([x,z])=>stand(x,z,FACE_N));
 stand(-8.5,17.4,FACE_N+Math.PI);
 // Ⅱ 廳：排隊拍千萬金幣
 [[9.5,5.3],[9.5,6.2],[9.5,7.1],[9.5,8.0],[9.5,8.9],[9.5,9.8]].forEach(([x,z])=>stand(x,z,FACE_N));
@@ -622,7 +622,7 @@ stand(6.6,4.6,Math.atan2(COIN.x-6.6,COIN.z-4.6));   // 正在拍照的人
 stand(-11.2,10.4,FACE_N+0.4);stand(-11.2,3.6,FACE_N+0.3);stand(-11.1,-13.2,FACE_N+0.4);stand(8.4,-13.1,FACE_N-0.4);stand(-4.2,-8.2,FACE_N);
 stand(11.4,-10.5,-Math.PI/2);   // 紀念品店店員
 // 走動的人
-walker([[-9,6],[-4,10],[-3,3],[-8,0.5]]);walker([[3,-7],[8,-8],[8,-13],[3,-13]]);walker([[-9,-6],[-2.5,-12],[-9,-18]],0.9);walker([[-6.5,19.3],[3.8,19.3]],0.8);
+walker([[-9,6],[-4,10],[-3,3],[-8,0.5]]);walker([[3,-7],[8,-8],[8,-13],[3,-13]]);walker([[-3,-6.5],[-2.5,-14],[-7,-18.5],[-3,-17]],0.9);walker([[-6.5,19.3],[3.8,19.3]],0.8);
 function updateNPC(dt,t){npcs.forEach(n=>{if(n.off)return;
   if(n.kind==='stand'){n.g.position.y=Math.max(0,Math.sin(t*1.3+n.ph))*0.015;n.g.rotation.y=n.face+Math.sin(t*0.4+n.ph)*0.15;return}
   if(n.wait>0){n.wait-=dt;n.l1.position.z=n.l2.position.z=0;return}
@@ -640,7 +640,7 @@ const NIGHT=(()=>{try{const q=new URLSearchParams(location.search).get('night');
   const h=new Date(Date.now()+8*3600e3).getUTCHours();return h<HOURS[0]||h>=HOURS[1]})();
 const beamT=tex((x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,241,200,.9)');g.addColorStop(.55,'rgba(255,236,180,.45)');g.addColorStop(1,'rgba(255,230,160,0)');x.fillStyle=g;x.fillRect(0,0,w,h)},256,256);
 // 夜間警衛：拿手電筒在展區巡邏（不進大廳），被照到計時 +5 秒
-walker([[7.3,9.5],[2.5,4.5],[-2.5,4.5],[-6,1.2],[-7.5,-7],[-7.5,-12.6],[2.5,-12.6],[7,-12],[7,-5]],1.15);
+walker([[-6,10.5],[-8.3,5],[-6.5,0.5],[-6,-6],[-7.6,-7],[-7.6,-13.2],[-2.25,-18.8],[-2.25,-22],[-6.5,-29.8],[6.5,-29.8],[2.25,-22],[2.25,-18.8],[3,-14],[3.2,-8],[6,-5.5],[6.2,1.5],[7.6,6],[7.6,10.5],[6,13.2],[0,13.4],[-6,13.2]],1.15);   // 夜間警衛沿參觀路線巡一圈
 const gd=npcs[npcs.length-1];gd.guard=true;gd.cool=0;
 {const navy=mat('#22304A');gd.g.children[0].material=navy;const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.31,0.33,0.13,16),navy);cap.position.y=1.31;gd.g.add(cap);
   const brim=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.03,0.2),navy);brim.position.set(0,1.27,0.3);gd.g.add(brim);
@@ -667,8 +667,8 @@ applyMode();
 const guide=person(77);guide.g.visible=false;
 {const vest=mat('#00B386');guide.g.children[0].material=vest;const fl=new THREE.Group();fl.position.set(0.3,0.95,0);guide.g.add(fl);
   addM(fl,CY(0.015,0.015,0.9,6),mat('#2B3A40'),0,0.3,0);const fg=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.22),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,map:tex((x,w,h)=>{x.fillStyle='#00B386';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='900 56px "PingFang TC",sans-serif';x.textAlign='center';x.fillText('導覽',w/2,74)},160,100)}));fg.position.set(0.18,0.66,0);fg.userData.keepBasic=1;fl.add(fg)}
-const TOUR_PATH=[[0,18.6],[0,14.3],[-6,13.2],[-6,11],'S0',[-8.3,9.5],[-8.3,3.5],'S1',[-8.3,1.0],[-4.0,-0.6],'S2',[-1.5,4.5],[1.5,4.5],[4,0.8],[9,0.2],'S3',[6,-2.5],[6,-6],[2,-11.5],[-2,-11.5],[-7.5,-13.2],'S4',[-2,-11.8],[2,-11.8],'S5',[4.2,-14.5],[2.25,-18.5],[2.25,-21.5],'S11',[-5.8,-24.5],[-6.5,-29.5],'S7','S8',[-2.2,-27.4],[-1.5,-25.1],'S6',[2.2,-27.4],'S9','S10',[6.3,-29],[6.0,-24.5],'S12'];
-const TP=[],TS=[];TOUR_PATH.forEach(w=>{const st=typeof w==='string',i=st?+w.slice(1):-1,p=st?[exhibits[i].x,exhibits[i].z]:w,pr=TP[TP.length-1];
+const TOUR_PATH=[[0,18.6],[0,14.3],[0,13.3],[-6,13.2],[-6,11],'S0',[-8.3,9.5],[-8.3,3.5],'S1',[-8.3,3.0],[-8.3,1.0],[-4.0,-0.6],'S2',[-6,-2.6],[-6,-5.6],'S3',[-7.6,-6.9],[-7.6,-13.2],'S4',[-7.4,-15.2],[-2.25,-18.6],[-2.25,-21.5],[-5.8,-24.5],[-6.5,-29.5],'S7','S8',[-2.2,-27.4],[-1.5,-25.1],'S6',[1.8,-25.3],[2.6,-27.6],'S9','S10',[6.3,-28.5],[2.25,-21.5],[2.25,-18.6],[4.2,-14.5],'S5',[3.2,-12],[3.2,-8],[6,-5.5],[6,-3],[7.2,0.3],'S11',[7.6,1.8],[7.6,9.0],'S12',[6,11],[6,13.2],[2.4,13.6],[2.4,15.2],'E'];
+const TP=[],TS=[];TOUR_PATH.forEach(w=>{const st=typeof w==='string',i=st&&w!=='E'?+w.slice(1):-1,p=w==='E'?[4.2,16.9]:st?[exhibits[i].x,exhibits[i].z]:w,pr=TP[TP.length-1];
   TP.push({x:p[0],z:p[1],s:pr?pr.s+Math.hypot(p[0]-pr.x,p[1]-pr.z):0});if(st)TS.push({i,s:TP[TP.length-1].s})});
 const TLEN=TP[TP.length-1].s;
 function tourAt(s){s=Math.max(0,Math.min(TLEN,s));let k=1;while(k<TP.length-1&&TP[k].s<s)k++;const a=TP[k-1],b=TP[k],f=b.s>a.s?(s-a.s)/(b.s-a.s):1;return {x:a.x+(b.x-a.x)*f,z:a.z+(b.z-a.z)*f,dx:b.x-a.x,dz:b.z-a.z}}
@@ -736,7 +736,7 @@ function openCard(i){const e=EXHIBITS[i];curEx=i;target=null;pendingOpen=null;
   if(e.list)h+=`<h4>${e.list.h}</h4><ol class="howto">${e.list.items.map(f=>`<li>${f}</li>`).join('')}</ol>`;
   if(e.facts)h+=`<h4>冷知識</h4><ul class="facts">${e.facts.map(f=>`<li>${f}</li>`).join('')}</ul>`;
   h+=e.src?`<p class="src">${e.src}</p>`:e.app?`<p class="src">功能說明依發票存摺 App（2026 年 11 月版本）</p>`:`<p class="src">資料來源：財政部財政史料陳列室、財政部賦稅署與新聞報導（2025–2026）整理；照片取自維基共享資源</p>`;
-  $('cBody').innerHTML=h;$('cSc').scrollTop=0;cCta.hidden=!e.cta;cClose.textContent=mode==='guided'&&state==='play'?(tour.k>=TS.length-1?'前往出口':'帶我到下一站'):'繼續逛';cCta.textContent=e.app?'免費下載發票存摺':'下載發票存摺';$('cPause').hidden=true;
+  $('cBody').innerHTML=h;$('cSc').scrollTop=0;cCta.hidden=!e.cta;cClose.textContent=mode==='guided'&&state==='play'?(TS[tour.k+1]&&TS[tour.k+1].i<0?'前往出口':'帶我到下一站'):'繼續逛';cCta.textContent=e.app?'免費下載發票存摺':'下載發票存摺';$('cPause').hidden=true;
   if(!cardOn&&state==='play')pauseAt=performance.now();cardOn=true;cardEl.classList.add('on');
   seen.add(i);$('seen').textContent=seen.size;$('seenH').textContent=seen.size;exhibits[i].ok.visible=true;
   track('exhibit_open',{exhibit:i+1});if(seen.size===EXHIBITS.length)track('museum_complete')}
@@ -897,9 +897,10 @@ function loop(){
     if(tour.moving){const goal=TS[tour.k].s;tour.s=Math.min(goal,tour.s+2.8*dt);const p=tourAt(tour.s);player.position.x=p.x;player.position.z=p.z;
       let df=Math.atan2(p.dx,p.dz)-heading;df=Math.atan2(Math.sin(df),Math.cos(df));heading+=df*Math.min(1,dt*10);player.rotation.y=heading;
       walkT+=dt*10;legL.position.z=Math.sin(walkT)*0.08;legR.position.z=-Math.sin(walkT)*0.08;player.position.y=Math.abs(Math.sin(walkT))*0.04;
-      if(tour.s>=goal-1e-3){tour.moving=false;const ex=exhibits[TS[tour.k].i];heading=Math.atan2(ex.g.position.x-p.x,ex.g.position.z-p.z);player.rotation.y=heading;legL.position.z=legR.position.z=0;player.position.y=0;openCard(ex.i)}}
+      if(tour.s>=goal-1e-3&&TS[tour.k].i<0){tour.moving=false;legL.position.z=legR.position.z=0;player.position.y=0;heading=Math.atan2(EXITP.x-p.x,EXITP.z-p.z);player.rotation.y=heading;mode='free';setHud();tip.style.opacity=1;track('tour_done');setTimeout(askQuiz,350)}
+      else if(tour.s>=goal-1e-3){tour.moving=false;const ex=exhibits[TS[tour.k].i];heading=Math.atan2(ex.g.position.x-p.x,ex.g.position.z-p.z);player.rotation.y=heading;legL.position.z=legR.position.z=0;player.position.y=0;openCard(ex.i)}}
     const ahead=Math.min(tour.s+1.3,TLEN),gp=tourAt(ahead),g=guide.g;
-    if(TLEN-tour.s<1.2){g.position.set(player.position.x+1.1,0,player.position.z+0.2)}else g.position.set(gp.x,0,gp.z);
+    if(TLEN-tour.s<1.2){g.position.set(player.position.x-1.1,0,player.position.z+0.2)}else g.position.set(gp.x,0,gp.z);
     const gw=tour.moving?Math.atan2(gp.dx,gp.dz):Math.atan2(player.position.x-g.position.x,player.position.z-g.position.z);let gd2=gw-g.rotation.y;gd2=Math.atan2(Math.sin(gd2),Math.cos(gd2));g.rotation.y+=gd2*Math.min(1,dt*8);
     const gwalk=tour.moving?Math.sin(walkT):0;guide.l1.position.z=gwalk*0.07;guide.l2.position.z=-gwalk*0.07;
   }else{
@@ -921,7 +922,7 @@ function loop(){
   // 靠近展品：光圈變亮＋底部按鈕
   let best=null,bd=1.6;exhibits.forEach(ex=>{const d=Math.hypot(ex.x-player.position.x,ex.z-player.position.z);ex.ring.material.opacity=d<1.6?0.75:0.25;if(d<bd){bd=d;best=ex.i}});
   {let want=null;
-    if(mode==='guided'&&state==='play'){if(!tour.moving&&!cardOn&&tour.k>=0)want=tour.k>=TS.length-1?'前往出口 ▶':'帶我到下一站 ▶'}
+    if(mode==='guided'&&state==='play'){if(!tour.moving&&!cardOn&&tour.k>=0)want=TS[tour.k+1]&&TS[tour.k+1].i<0?'前往出口 ▶':'帶我到下一站 ▶'}
     else if(state==='play'&&!quizDone&&Math.hypot(EXITP.x-player.position.x,EXITP.z-player.position.z)<2.0)want='寫問卷拿金幣';
     else if(best!==null)want='看展品：'+EXHIBITS[best].t;
     near=best;if(want!==nearBtn.dataset.w){nearBtn.dataset.w=want||'';if(!want)nearBtn.classList.remove('on');else{nearBtn.textContent=want;nearBtn.classList.add('on')}}}
