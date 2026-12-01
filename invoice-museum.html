@@ -912,7 +912,8 @@ function loop(){
     if(d<0.15){target=null;if(pendingOpen!==null)openCard(pendingOpen)}else{mx=dx/d;mz=dz/d}}
   const mag=Math.hypot(mx,mz);
   if(mag>0.05){if(mag>1){mx/=mag;mz/=mag}hideTip();
-    const before=player.position.clone(),sp=3.2*dt;player.position.x+=mx*sp;player.position.z+=mz*sp;collide(player.position);
+    const before=player.position.clone(),sp=4.8*dt;   // 2026-12-01 Sam：搖桿太慢，3.2 → 4.8
+   player.position.x+=mx*sp;player.position.z+=mz*sp;collide(player.position);
     // 被擋住走不動就放棄點地板的目標
     if(target&&player.position.distanceTo(before)<sp*0.2){stuckT+=dt;if(stuckT>0.4){target=null;pendingOpen=null;stuckT=0}}else stuckT=0;
     const want=Math.atan2(mx,mz);let df=want-heading;df=Math.atan2(Math.sin(df),Math.cos(df));heading+=df*Math.min(1,dt*10);player.rotation.y=heading;
