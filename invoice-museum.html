@@ -170,6 +170,11 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   #quiz .gift{display:flex;gap:10px;align-items:center;background:#FFF4CC;border:2px solid #F2C94C;border-radius:16px;padding:12px 14px;margin:10px 0 4px;font-size:15px;line-height:1.6}
   #quiz .gift svg{flex:none;width:40px;height:40px}
   #quiz .code{font-family:ui-monospace,Menlo,monospace;font-size:20px;font-weight:900;letter-spacing:.06em}
+  /* 頁首一直顯示：HUD、提示、底部卡片都讓開頁首 */
+  #hud{padding-top:calc(env(safe-area-inset-top) + 66px)!important}
+  #toast{top:calc(env(safe-area-inset-top) + 118px)}
+  #card .box,#quiz .box{max-height:min(88vh,calc(100vh - 76px))}
+  #hdrPull{display:none!important}
 </style>
 </head>
 <body>
@@ -852,7 +857,8 @@ function release(){closeQuiz();const f=$('fade');f.classList.add('on');setTimeou
   state='play';gd.spot=0;gd.cool=3;setTimeout(()=>f.classList.remove('on'),120);track('guard_release',{n:caughtN})},460)}
 // ---------- 官網導覽列：開場顯示；遊戲中從最上緣往下滑（或點上緣小把手）叫出來，往上滑或點別處收起 ----------
 const siteHdr=$('siteHdr'),hdrPull=$('hdrPull'),hdrNav=$('hdrNav'),hdrMenu=$('hdrMenu');
-function showHdr(on,why){if(siteHdr.classList.contains('on')===on)return;siteHdr.classList.toggle('on',on);hdrPull.hidden=on;if(!on){hdrNav.hidden=true;hdrMenu.setAttribute('aria-expanded','false')}else track('header_open',{via:why||'auto'})}
+// 2026-12-01 Sam：官網頁首一直顯示，不收起來（不做全螢幕）
+function showHdr(on,why){if(!on){hdrNav.hidden=true;hdrMenu.setAttribute('aria-expanded','false');return}if(siteHdr.classList.contains('on')===on)return;siteHdr.classList.toggle('on',on);hdrPull.hidden=on;if(!on){hdrNav.hidden=true;hdrMenu.setAttribute('aria-expanded','false')}else track('header_open',{via:why||'auto'})}
 hdrMenu.onclick=()=>{const o=hdrNav.hidden;hdrNav.hidden=!o;hdrMenu.setAttribute('aria-expanded',String(o))};
 $('hdrDl').onclick=()=>track('store_click',{where:'header'});
 {let y0=null;hdrPull.addEventListener('pointerdown',e=>{y0=e.clientY;try{hdrPull.setPointerCapture(e.pointerId)}catch(_){}});
